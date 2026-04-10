@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Registration</title>
+    <!-- Memanggil file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <h2>Fast Tour By BOSS IWONK</h2>
+        <p class="subtitle">Daftarkan tim terbaikmu sekarang!</p>
+        
+        <form id="registrationForm">
+            <div class="form-group">
+                <label>NAMA TIM</label>
+                <input type="text" id="teamName" placeholder="Masukkan nama tim..." required>
+            </div>
+            
+            <div> 
+              <label>NICKNAME KAPTEN</label>
+              <input type="text" id="NicknameKapten"
+                placeholder="Masukan nickname ff kapten"
+                reuired>
+              
+            </div>
+            
+            <div class="form-group">
+                <label>NOMOR WHATSAPP</label>
+                <input type="tel" id="phone" placeholder="Contoh: 628139505406" required>
+            </div>
+
+            <div class="qris-section">
+                <p class="qris-title">PEMBAYARAN VIA QRIS</p>
+                <div class="qris-box">
+                    <!-- Ganti link di bawah ini dengan gambar QRIS Anda sendiri -->
+                    <img src="qris/my-qris.jpg" alt="QRIS">
+
+                </div>
+                <p style="font-size: 15px; color: #aaa;">Scan kode di atas & simpan bukti</p>
+            </div>
+
+            <button type="submit" class="btn-submit">DAFTAR & KONFIRMASI</button>
+        </form>
+
+        <p class="footer-text">© 2024 ESPORTS MANAGEMENT SYSTEM</p>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const teamName = document.getElementById('teamName').value;
+            const NicknameKapten = document.getElementById('NicknameKapten').value;
+            const phone = document.getElementById('phone').value;
+            
+            // GANTI NOMOR WHATSAPP ADMIN DI SINI
+            const adminPhone = "628139505406"; 
+
+            const message = `*KONFIRMASI PENDAFTARAN*%0A` +
+                            `--------------------------%0A` +
+                            `🏆 Tim: *${teamName}*%0A` +
+                            `🏆 Nikname Kapten: *${NicknameKapten}*%0A` +
+                            `📱 WA: *${phone}*%0A` +
+                            `💰 Status: *Sudah Bayar QRIS*%0A` +
+                            `--------------------------%0A` +
+                            `Mohon diproses, bukti transfer akan dikirim setelah pesan ini.`;
+
+            const waUrl = `https://wa.me//628139505406?text=${message}`;
+            window.open(waUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
